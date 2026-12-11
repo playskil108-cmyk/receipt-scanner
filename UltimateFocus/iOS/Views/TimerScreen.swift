@@ -71,6 +71,12 @@ struct TimerScreen: View {
                         .onTapGesture {
                             if running != nil { confirmStop = true }
                         }
+
+                    Text(hintText)
+                        .font(.system(.footnote, design: .rounded))
+                        .foregroundStyle(theme.accent.opacity(0.55))
+                        .padding(.top, 6)
+                        .opacity(running == nil && model.dragMinutes == nil ? 1 : 0)
                 }
             }
 
@@ -112,6 +118,13 @@ struct TimerScreen: View {
             if let r = model.running, !r.isBreak {
                 Text(r.elapsed(at: Date()) >= 60 ? "지금까지 집중한 시간은 기록돼요." : "1분이 안 돼서 기록되지 않아요.")
             }
+        }
+    }
+
+    private var hintText: String {
+        switch model.settings.zeroStartAction {
+        case .quickStart: return "돌려서 시작 · 탭하면 \(model.quickStartMinutes)분"
+        case .stopwatch: return "돌려서 시작 · 탭하면 누적 타이머"
         }
     }
 

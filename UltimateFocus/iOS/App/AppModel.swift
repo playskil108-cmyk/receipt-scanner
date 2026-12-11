@@ -160,12 +160,15 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// 빠른 시작 시간 = 마지막으로 쓴 시간
+    var quickStartMinutes: Int { min(60, max(1, data.lastMinutes)) }
+
     /// 0분에서 다이얼을 탭했을 때
     func zeroTap() {
         guard running == nil else { return }
         switch settings.zeroStartAction {
         case .quickStart:
-            startCountdown(minutes: max(1, settings.quickStartMinutes))
+            startCountdown(minutes: quickStartMinutes)
         case .stopwatch:
             startStopwatch()
         }

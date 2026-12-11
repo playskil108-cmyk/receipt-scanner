@@ -243,8 +243,11 @@ struct SettingsView: View {
             }
             if model.settings.zeroStartAction == .quickStart {
                 RowDivider()
-                Stepper(value: $model.data.settings.quickStartMinutes, in: 1...60) {
-                    Text("빠른 시작 시간  \(model.settings.quickStartMinutes)분")
+                Stepper(value: $model.data.lastMinutes, in: 1...60) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("빠른 시작 시간  \(model.quickStartMinutes)분")
+                        Text("다이얼로 시작할 때마다 그 시간으로 바뀌어요").font(.caption).opacity(0.6)
+                    }
                 }
                 .padding(.horizontal, 22)
                 .frame(minHeight: 60)
