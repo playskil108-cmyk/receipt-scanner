@@ -1,0 +1,51 @@
+name: UltimateFocus build check
+
+on:
+  push:
+    paths:
+      - "UltimateFocus/**"
+      - ".github/workflows/ultimate-focus.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: UltimateFocus
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen xcbeautify || brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build iPhone app (+ watch app + widget)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project UltimateFocus.xcodeproj \
+            -scheme UltimateFocus \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify --renderer github-actions
+
+      - name: Check watch app & widget are embedded
+        run: |
+          APP=$(find build/Build/Products -maxdepth 2 -name "UltimateFocus.app" -type d | head -1)
+          echo "App: $APP"
+          ls "$APP/Watch" "$APP/PlugIns"
+          test -d "$APP/Watch/UltimateFocusWatch.app"
+          test -d "$APP/PlugIns/FocusWidget.appex"
+          ls "$APP" | grep -E "alarm_|amb_"

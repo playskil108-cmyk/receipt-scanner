@@ -1,0 +1,9 @@
+// ─────────────────────────────────────────────────────────────
+//  여기 두 줄만 내 정보로 바꾸면 됩니다.
+//
+//  APP_BUNDLE_ID : 세상에 하나뿐인 이름이어야 해요. (예: com.hong.ultimatefocus)
+//  DEVELOPMENT_TEAM : Xcode > Settings > Accounts 에서 보이는 팀 ID (10자리)
+//                     비워 두면 Xcode의 Signing & Capabilities 에서 직접 고를 수 있어요.
+// ─────────────────────────────────────────────────────────────
+APP_BUNDLE_ID = com.myname.ultimatefocus
+DEVELOPMENT_TEAM =
