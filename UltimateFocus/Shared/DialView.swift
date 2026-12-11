@@ -82,9 +82,9 @@ struct DialView: View {
     // MARK: 계산
 
     /// 분 → 라디안 (12시 = 0분)
-    private func angle(forMinutes m: Double) -> Double {
-        let deg = -90 + (clockwise ? 1 : -1) * m * 6
-        return deg * .pi / 180
+    private func angle(forMinutes m: Double) -> CGFloat {
+        let deg = -90 + (clockwise ? 1.0 : -1.0) * m * 6
+        return CGFloat(deg * Double.pi / 180)
     }
 
     private func point(center: CGPoint, radius: CGFloat, minutes m: Double) -> CGPoint {
@@ -94,7 +94,7 @@ struct DialView: View {
 
     private func dragMinutes(at location: CGPoint, center: CGPoint) -> Int {
         let dx = location.x - center.x, dy = location.y - center.y
-        var deg = atan2(dy, dx) * 180 / .pi + 90   // 12시 기준 시계방향 각도
+        var deg = Double(atan2(dy, dx)) * 180 / Double.pi + 90   // 12시 기준 시계방향 각도
         if deg < 0 { deg += 360 }
         if !clockwise { deg = 360 - deg }
         if deg >= 360 { deg -= 360 }
